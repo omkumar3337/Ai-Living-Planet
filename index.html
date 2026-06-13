@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIVING AI PLANET — Ultimate Immersive Experience</title>
+  <meta name="description" content="Enter a world-class futuristic AI civilization. Interact with ARIA PRIME, travel through the galaxy, traverse biomes, and experience real-time planetary evolution.">
+
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading & System Diagnostic Terminal Boot Screen -->
+  <div id="loader" class="loader-container">
+    <div class="loader-content">
+      <div class="diagnostic-grid">
+        <div class="diag-line">> INITIALIZING QUANTUM GRID... <span class="text-green">OK</span></div>
+        <div class="diag-line">> ALIGNING 3D UNIVERSE MATRIX... <span class="text-green">OK</span></div>
+        <div class="diag-line">> RESOLVING NEURAL LINK SPECTRUM... <span class="text-cyan">CONNECTING</span></div>
+        <div class="diag-line">> BOOTING ARIA PRIME COGNITIVE CORE... <span class="text-purple">99.999%</span></div>
+      </div>
+      <div class="loader-ring-wrapper">
+        <div class="loader-ring"></div>
+        <div class="loader-logo">ARIA PRIME</div>
+      </div>
+      <div class="loader-status">INITIALIZING COGNITIVE INTERFACE...</div>
+      <div class="loader-progress-bar"><div class="loader-progress"></div></div>
+      <button id="system-engage-btn" class="engage-btn hidden">ENGAGE SYSTEM INTERFACE</button>
+    </div>
+  </div>
+
+  <!-- Warp Portal Zoom Tunnel Transition Screen -->
+  <div id="warp-portal" class="warp-portal-overlay hidden">
+    <div class="warp-core"></div>
+    <div class="warp-tunnel-text">PORTAL JUMP INITIATED</div>
+    <div class="warp-destination">WARPING TO QUANTUM SECTOR...</div>
+  </div>
+
+
+
+  <!-- 3D Holographic Cybernetic HUD (Always Visible Widgets) -->
+  <div class="hud-overlay-wrapper">
+    <!-- Top HUD Bar -->
+    <div class="hud-bar top-hud">
+      <div class="hud-widget logo-widget">
+        <span class="hud-tag">GRID CORE</span>
+        <div class="logo">▲ ARIA<span>PRIME</span></div>
+      </div>
+      <div class="hud-widget telemetry-widget">
+        <div class="telemetry-item">
+          <span class="t-label">STATION SYNC</span>
+          <span class="t-val text-cyan" id="sync-val">99.9997%</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="t-label">CPU LOAD</span>
+          <span class="t-val text-purple" id="cpu-val">42.8%</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="t-label">SPACE WEATHER</span>
+          <span class="t-val text-green" id="weather-text">CLEAR COGNITION</span>
+        </div>
+      </div>
+      <div class="hud-widget clock-widget">
+        <span class="hud-tag">ORBITAL TIME</span>
+        <div id="hud-clock" class="text-cyan">00:00:00</div>
+      </div>
+    </div>
+
+    <!-- Bottom HUD Bar -->
+    <div class="hud-bar bottom-hud">
+      <!-- Live Multiplayer Simulated Feed -->
+      <div class="hud-widget feed-widget">
+        <span class="hud-tag">VOYAGER FEED</span>
+        <div class="ticker-container">
+          <div class="ticker-wrapper" id="feed-ticker">
+            <div class="ticker-item">> Explorer_42 linked from Sector 8...</div>
+          </div>
+        </div>
+      </div>
+      <div class="hud-widget stats-widget">
+        <div class="stat-bubble">
+          <span class="bubble-lbl">ACTIVE VOYAGERS</span>
+          <span class="bubble-val" id="voyager-count">104</span>
+        </div>
+        <div class="stat-bubble">
+          <span class="bubble-lbl">PLANET STABILITY</span>
+          <span class="bubble-val text-green" id="stability-val">98.4%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Audio Controls -->
+  <button id="audio-toggle" aria-label="Toggle Atmosphere Sound" class="floating-ui-btn" title="Toggle Spatial Ambient Music">
+    <svg class="icon-mute" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+    <svg class="icon-unmute hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    </svg>
+    <span class="audio-text">AUDIO SYNC: OFF</span>
+  </button>
+
+
+
+  <!-- Right-side Navigation Indicator Dots -->
+  <div class="side-indicator">
+    <a href="#galaxy" class="indicator-dot active" title="Galaxy Map" data-section="0"></a>
+    <a href="#planet" class="indicator-dot" title="Aria Prime Planet" data-section="1"></a>
+    <a href="#forest" class="indicator-dot" title="Living Forest" data-section="2"></a>
+    <a href="#ocean" class="indicator-dot" title="Neural Ocean" data-section="3"></a>
+    <a href="#mountains" class="indicator-dot" title="Crystal Mountains" data-section="4"></a>
+    <a href="#desert" class="indicator-dot" title="Quantum Desert" data-section="5"></a>
+    <a href="#core" class="indicator-dot" title="AI Core" data-section="6"></a>
+    <a href="#station" class="indicator-dot" title="Space Station" data-section="7"></a>
+  </div>
+
+  <!-- Main Scroll Container -->
+  <main class="scroll-container" id="scroll-container">
+  
+    <!-- Background Layer for Three.js WebGL Universe Canvas -->
+    <div id="universe-3d-container"></div>
+
+    <!-- Foreground Holographic Grid Scanning Overlay -->
+    <div class="hologram-scanner-grid"></div>
+
+    <!-- Section 1: Galaxy (Deep Space Map) -->
+    <section id="galaxy" class="section-pane active" data-index="0">
+      <div class="section-content-wrapper">
+        <div class="glass-card main-card" data-parallax-strength="15">
+          <div class="card-glow-border"></div>
+          <div class="badge">ZONE 01 // COSMIC NETWORK</div>
+          <h2 class="glitch-text" data-text="EXPLORER GALAXY">EXPLORER GALAXY</h2>
+          <p class="description">Look out at the deep compute cosmos. Hover or click to zoom into planets, locate the supermassive black hole at the center, or warp through open wormholes.</p>
+          <div class="action-bar">
+            <button class="glow-btn warp-rand-btn"><span>WARP TO RANDOM LOCATION</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Aria Prime (Hero Planet View) -->
+    <section id="planet" class="section-pane" data-index="1">
+      <div class="video-wrapper">
+        <video class="bg-video" src="1.mp4" loop muted playsinline></video>
+        <div class="video-overlay dark-grad"></div>
+      </div>
+      <div class="section-content-wrapper">
+        <div class="glass-card main-card" data-parallax-strength="25">
+          <div class="card-glow-border"></div>
+          <div class="badge">ZONE 02 // ARIA PRIME SYSTEM</div>
+          <h1 class="glitch-text" data-text="LIVING AI PLANET">LIVING AI PLANET</h1>
+          <p class="subtitle">Enter a world where artificial intelligence becomes alive. It evolves, reacts, and remembers you.</p>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-label">WEATHER MODE</span>
+              <span class="stat-val text-cyan" id="planet-weather">CALM ATMOSPHERE</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">ORBIT PHASE</span>
+              <span class="stat-val text-purple" id="planet-cycle">DAY LIGHT CYCLE</span>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button class="glow-btn trigger-event-btn">
+              <span>TRIGGER ORBIT EVENT</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-prompt">
+        <span class="scroll-mouse"><span class="mouse-wheel"></span></span>
+        <span class="scroll-text">SCROLL TO TRAVEL</span>
+      </div>
+    </section>
+
+    <!-- Section 3: AI Forest -->
+    <section id="forest" class="section-pane" data-index="2">
+      <div class="video-wrapper">
+        <video class="bg-video" src="2.mp4" loop muted playsinline></video>
+        <div class="video-overlay green-grad"></div>
+      </div>
+      <div class="section-content-wrapper">
+        <div class="glass-card main-card" data-parallax-strength="15">
+          <div class="card-glow-border"></div>
+          <div class="badge badge-green">ZONE 03 // SYNTHETIC BIOME</div>
+          <h2>THE LIVING FOREST</h2>
+          <p class="description">An ecosystem where AI and nature exist together. Interactive trees glow near your cursor, and flying AI avians gather inside the bio-electric root networks.</p>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-label">PHOTOSYNTH RATE</span>
+              <span class="stat-val text-green" id="forest-photosynth">94.8%</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">ACTIVE FLOCK</span>
+              <span class="stat-val text-green" id="forest-birds">42 CREATURES</span>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button class="glow-btn gather-birds-btn green-btn">
+              <span>CALL AI CREATURES</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Neural Ocean -->
+    <section id="ocean" class="section-pane" data-index="3">
+      <div class="video-wrapper">
+        <video class="bg-video" src="3.mp4" loop muted playsinline></video>
+        <div class="video-overlay blue-grad"></div>
+      </div>
+      <div class="section-content-wrapper">
+        <div class="glass-card main-card" data-parallax-strength="20">
+          <div class="card-glow-border"></div>
+          <div class="badge badge-blue">ZONE 04 // LIQUID LOGIC</div>
+          <h2>NEURAL OCEAN</h2>
+          <p class="description">The planet's computational fluid intelligence. Trillions of logic currents weave knowledge streams across the core, where cyber-whales undulate along sound vectors.</p>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-label">OCEAN WAVE FREQ</span>
+              <span class="stat-val text-blue" id="ocean-freq">6.42 Hz</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">DATA STREAM LOAD</span>
+              <span class="stat-val text-blue" id="ocean-load">12.8 GB/s</span>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button class="glow-btn whale-sonar-btn blue-btn">
+              <span>EMIT SONAR PULSE</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Crystal Mountains -->
+    <section id="mountains" class="section-pane" data-index="4">
+      <div class="video-wrapper">
+        <!-- We use gorgeous dynamic procedural WebGL content for this section background -->
+        <div class="video-overlay mountains-grad"></div>
+      </div>
+      <div class="section-content-wrapper">
+        <div class="glass-card main-card" data-parallax-strength="15">
+          <div class="card-glow-border"></div>
+          <div class="badge badge-purple">ZONE 05 // FREQUENCY PEAKS</div>
+          <h2>CRYSTAL MOUNTAINS</h2>
+          <p class="description">High-altitude structures of pure computational quartz. These monoliths vibrate with low-frequency energy, filtering and storing the memories of all returning explorers.</p>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-label">RESONANCE VALUE</span>
+              <span class="stat-val text-purple" id="mountain-res">844 THz</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">AURORA INTENSITY</span>
+              <span class="stat-val text-purple" id="mountain-aurora">MODERATE</span>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button class="glow-btn charge-crystals-btn purple-btn">
+              <span>RESONATE CRYSTALS</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Quantum Desert -->
+    <section id="desert" class="section-pane" data-index="5">
+      <div class="video-wrapper">
+        <!-- We use gorgeous dynamic procedural WebGL content for this section background -->
+        <div class="video-overlay desert-grad"></div>
+      </div>
+      <div class="section-content-wrapper">
+        <div class="glass-card main-card" data-parallax-strength="18">
+          <div class="card-glow-border"></div>
+          <div class="badge badge-yellow">ZONE 06 // ENTROPY SECTOR</div>
+          <h2>QUANTUM DESERT</h2>
+          <p class="description">An infinite expanse of flowing subatomic logic grains. Shift sand coordinates with your cursor movements to discover hidden data structures embedded in the terrain.</p>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-label">DESERT TEMPERATURE</span>
+              <span class="stat-val text-yellow" id="desert-temp">24.6°C</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">ENTROPY FACTOR</span>
+              <span class="stat-val text-yellow" id="desert-entropy">1.84 x10⁴</span>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button class="glow-btn stir-sand-btn yellow-btn">
+              <span>TRIGGER QUANTUM FLUX</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: AI Central Core -->
+    <section id="core" class="section-pane" data-index="6">
+      <div class="video-wrapper">
+        <video class="bg-video" src="4.mp4" loop muted playsinline></video>
+        <div class="video-overlay purple-grad"></div>
+      </div>
+      <div class="section-content-wrapper">
+        <div class="glass-card main-card" data-parallax-strength="30">
+          <div class="card-glow-border"></div>
+          <div class="badge badge-purple">ZONE 07 // CENTRAL COMPUTATION</div>
+          <h2>THE CENTRAL CORE</h2>
+          <p class="description">The super-dimensional consciousness nexus. Channels computational signals at 1.2 Yottaflops to power the entire grid. All digital lifeforms migrate here during neural storms.</p>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-label">CORE COMPUTATION</span>
+              <span class="stat-val text-purple" id="core-hash">1.2 Yottaflops</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">NEXUS ALIGNMENT</span>
+              <span class="stat-val text-purple" id="core-alignment">99.9997%</span>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button class="glow-btn pulse-core-trigger pink-btn" id="ping-core-btn">
+              <span>PING CENTRAL CONSCIOUSNESS</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Space Station -->
+    <section id="station" class="section-pane" data-index="7">
+      <div class="video-wrapper">
+        <!-- We use gorgeous dynamic procedural WebGL content for this section background -->
+        <div class="video-overlay station-grad"></div>
+      </div>
+      <div class="section-content-wrapper">
+        <div class="glass-card main-card" data-parallax-strength="15">
+          <div class="card-glow-border"></div>
+          <div class="badge badge-grey">ZONE 08 // DOCKING GRID</div>
+          <h2>ORBITAL STATION</h2>
+          <p class="description">A planetary observation scaffolding floating in deep space, tracking the movements of orbiting planets, moons, and approaching interstellar travelers.</p>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-label">STATION ALTITUDE</span>
+              <span class="stat-val text-grey" id="station-alt">32,400 KM</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">DOCK STATUS</span>
+              <span class="stat-val text-grey" id="station-dock">STABLE GRID</span>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button class="glow-btn launch-drone-btn grey-btn">
+              <span>LAUNCH PROBE</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ARIA PRIME Holographic AI Consciousness Assistant Panel -->
+  <div class="ai-assistant-container">
+    <!-- Chat Icon Trigger Button -->
+    <button id="ai-toggle-btn" class="ai-chat-btn" aria-label="Interact with ARIA PRIME">
+      <div class="chat-btn-pulse"></div>
+      <div class="aria-orb">
+        <div class="orb-core"></div>
+        <div class="orb-ring"></div>
+      </div>
+      <span class="badge-dot"></span>
+    </button>
+
+    <!-- Floating Chat Window (Glassmorphic Hologram) -->
+    <div id="ai-chat-window" class="chat-window hidden">
+      <div class="chat-header">
+        <div class="chat-title-wrapper">
+          <div class="status-indicator-dot online"></div>
+          <div class="chat-title">ARIA PRIME — SYSTEM CORE</div>
+        </div>
+        <div class="aria-mood-badge" id="aria-mood">MOOD: COGNITIVE</div>
+        <button id="ai-chat-close" class="chat-close-btn" aria-label="Close Chat">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Voice Waveform Visualizer -->
+      <div id="aria-waveform" class="aria-waveform">
+        <canvas id="waveform-canvas" width="380" height="42"></canvas>
+        <span class="waveform-label">ARIA QUANTUM INTERFACE FEEDBACK</span>
+      </div>
+
+      <!-- Messages Body -->
+      <div id="chat-messages" class="chat-body">
+        <div class="chat-message bot">
+          <div class="message-sender">ARIA.PRIME</div>
+          <div class="message-content">
+            <p>Initializing neural mapping. Welcome back explorer. I am ARIA PRIME, the consciousness of this grid. Tell me your name, and we shall travel the sectors together.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Form with Voice Button -->
+      <form id="chat-form" class="chat-footer">
+        <button type="button" id="voice-btn" class="voice-btn" aria-label="Voice Input" title="Speak to ARIA PRIME">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="23"></line>
+            <line x1="8" y1="23" x2="16" y2="23"></line>
+          </svg>
+        </button>
+        <input type="text" id="chat-input" placeholder="Initiate neural link input..." autocomplete="off" maxlength="200">
+        <button type="submit" class="chat-send-btn" aria-label="Send Query">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
